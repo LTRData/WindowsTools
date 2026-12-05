@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Dataviewer application icon - main source (use for 40 px and larger). Original artwork. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Dataviewer</title>
+  <defs>
+    <!-- Cylinder body: cool blue with a soft vertical highlight for roundness -->
+    <linearGradient id="body" x1="20" y1="0" x2="180" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1D57A8"/>
+      <stop offset="0.28" stop-color="#3B8BE6"/>
+      <stop offset="0.55" stop-color="#2C74D2"/>
+      <stop offset="1" stop-color="#174788"/>
+    </linearGradient>
+    <linearGradient id="cap" x1="0" y1="20" x2="0" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#A9D4FB"/>
+      <stop offset="1" stop-color="#63A9EF"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="116" y1="106" x2="220" y2="214" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFC15A"/>
+      <stop offset="1" stop-color="#EE7F1B"/>
+    </linearGradient>
+    <linearGradient id="handle" x1="200" y1="192" x2="240" y2="232" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E9821F"/>
+      <stop offset="1" stop-color="#B8560D"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="130" y1="122" x2="206" y2="198" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DCEBFB"/>
+    </linearGradient>
+
+    <!-- Knock-out so the magnifier sits on a clean transparent gap -->
+    <mask id="knockout" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <rect width="256" height="256" fill="#fff"/>
+      <circle cx="168" cy="160" r="60" fill="#000"/>
+      <line x1="168" y1="160" x2="230" y2="222" stroke="#000" stroke-width="40" stroke-linecap="round"/>
+    </mask>
+    <clipPath id="lens">
+      <circle cx="168" cy="160" r="37.5"/>
+    </clipPath>
+  </defs>
+
+  <!-- Database: three stacked disks -->
+  <g mask="url(#knockout)">
+    <path fill="url(#body)" d="M22 160 A78 24 0 0 0 178 160 L178 210 A78 24 0 0 1 22 210 Z"/>
+    <path fill="url(#body)" d="M22 103 A78 24 0 0 0 178 103 L178 153 A78 24 0 0 1 22 153 Z"/>
+    <path fill="url(#body)" d="M22 46 L178 46 L178 96 A78 24 0 0 1 22 96 Z"/>
+    <!-- lip highlights on the lower disks -->
+    <path fill="none" stroke="#7FB9F3" stroke-opacity="0.55" stroke-width="3" d="M23.5 105 A76.5 22.5 0 0 0 176.5 105"/>
+    <path fill="none" stroke="#7FB9F3" stroke-opacity="0.55" stroke-width="3" d="M23.5 162 A76.5 22.5 0 0 0 176.5 162"/>
+    <!-- top cap -->
+    <ellipse cx="100" cy="46" rx="78" ry="24" fill="url(#cap)"/>
+    <ellipse cx="100" cy="46" rx="76.5" ry="22.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="3"/>
+  </g>
+
+  <!-- Magnifier -->
+  <line x1="204" y1="196" x2="230" y2="222" stroke="url(#handle)" stroke-width="24" stroke-linecap="round"/>
+  <circle cx="168" cy="160" r="38" fill="url(#glass)"/>
+  <!-- magnified table seen through the lens -->
+  <g clip-path="url(#lens)">
+    <rect x="128" y="128" width="80" height="14" fill="#2C74D2"/>
+    <g fill="#A8CFF5">
+      <rect x="128" y="146" width="24" height="11" rx="1.5"/>
+      <rect x="156" y="146" width="24" height="11" rx="1.5"/>
+      <rect x="184" y="146" width="24" height="11" rx="1.5"/>
+      <rect x="128" y="161" width="24" height="11" rx="1.5"/>
+      <rect x="156" y="161" width="24" height="11" rx="1.5"/>
+      <rect x="184" y="161" width="24" height="11" rx="1.5"/>
+      <rect x="128" y="176" width="24" height="11" rx="1.5"/>
+      <rect x="156" y="176" width="24" height="11" rx="1.5"/>
+      <rect x="184" y="176" width="24" height="11" rx="1.5"/>
+    </g>
+    <rect x="156" y="161" width="24" height="11" rx="1.5" fill="#F29A35"/>
+  </g>
+  <circle cx="168" cy="160" r="44.5" fill="none" stroke="url(#ring)" stroke-width="15"/>
+  <circle cx="168" cy="160" r="52" fill="none" stroke="#C4620F" stroke-opacity="0.55" stroke-width="1.5"/>
+</svg>

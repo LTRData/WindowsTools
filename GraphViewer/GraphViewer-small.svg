@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <title>GraphViewer (small sizes)</title>
+  <!--
+    Simplified variant for 16, 20 and 24 px. Drawn on a 16-unit grid:
+    - the panel is full bleed, so its outer edges land on whole pixels at any size;
+    - the axes are 0.8 units wide at x=4..4.8 and y=12..12.8, which puts both
+      edges on pixel boundaries at 20 px and keeps them single-pixel at 16 and 24 px;
+    - no grid, arrowheads, rim, glow or shadow (they turn into noise this small).
+  -->
+  <defs>
+    <linearGradient id="gvs-panel" x1="3" y1="0" x2="13" y2="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4573FA"/>
+      <stop offset="1" stop-color="#2140B6"/>
+    </linearGradient>
+    <linearGradient id="gvs-curve" x1="2" y1="0" x2="14" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF8A1F"/>
+      <stop offset="1" stop-color="#FFD23F"/>
+    </linearGradient>
+  </defs>
+
+  <!-- graph panel -->
+  <rect width="16" height="16" rx="3.25" fill="url(#gvs-panel)"/>
+
+  <!-- coordinate axes -->
+  <path d="M1.6 12H14.4V12.8H1.6Z M4 1.6H4.8V14.4H4Z" fill="#FFFFFF"/>
+
+  <!-- plotted function -->
+  <path d="M2.34 14.30C2.81 13.62 3.29 12.43 3.76 11.19C4.23 9.95 4.71 8.70 5.18 7.94C5.65 7.18 6.12 6.93 6.60 7.16C7.07 7.40 7.54 8.10 8.02 8.75C8.49 9.41 8.96 9.97 9.44 10.00C9.91 10.03 10.38 9.52 10.85 8.57C11.33 7.63 11.80 6.28 12.27 5.08C12.75 3.88 13.22 2.86 13.69 2.40" fill="none" stroke="url(#gvs-curve)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

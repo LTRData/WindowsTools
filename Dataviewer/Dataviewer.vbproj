@@ -3,6 +3,7 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
+    <ApplicationIcon>Dataviewer.ico</ApplicationIcon>
     <TargetFrameworks>net10.0-windows;net9.0-windows;net8.0-windows;net20;net40</TargetFrameworks>
     <RootNamespace>LTR.DataViewer</RootNamespace>
     <UseWindowsForms>true</UseWindowsForms>

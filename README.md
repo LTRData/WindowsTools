@@ -19,6 +19,8 @@ These applications require Windows. The framework targets describe the builds
 declared in the project files; they do not establish compatibility with every
 historical Windows version.
 
+Development guidance: [AGENTS.md](AGENTS.md), [BUILD.md](BUILD.md), [CONTRIBUTING.md](CONTRIBUTING.md), [ARCHITECTURE.md](ARCHITECTURE.md).
+
 ## Build and run
 
 Use a .NET 10 SDK on Windows for the current .NET 10 targets. From a terminal:

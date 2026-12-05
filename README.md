@@ -115,3 +115,13 @@ The [GraphViewer package review workflow](.github/workflows/graphviewer-review.y
 also builds Library packages from a pinned source revision into a local feed
 before building and reviewing GraphViewer. Its scope is GraphViewer; it does not
 validate the other applications.
+
+## License
+
+Original source code and documentation by LTR Data are licensed under the [MIT License](LICENSE). Existing copyright notices remain applicable. Third-party code, assets, binaries and dependencies are not relicensed by this grant and retain their own terms.
+
+The historical Microsoft Visual Studio About Box template bitmap in `Dataviewer/AboutBox.resx` and `GraphViewer/AboutBox.resx` has been replaced with the LTR Data company logo supplied by the maintainer. Both dialogs use the same replacement bitmap. The repository's MIT license does not grant trademark rights.
+
+The Dataviewer and GraphViewer application icons were generated specifically for these projects with Claude (AI-assisted artwork), replacing the historical Visual Studio 2008 `DataSource.ico` and `Dimension.ico` artwork, including the embedded form icons. Each project retains its editable main SVG and simplified small-size SVG alongside the multi-resolution ICO: [Dataviewer artwork](Dataviewer) and [GraphViewer artwork](GraphViewer). The new artwork is made available under the repository's MIT terms to the extent applicable rights can be granted.
+
+The maintainer has confirmed that `QuickBrowser/superset.ico`, also embedded byte for byte in `QuickBrowser/BrowserForm.resx`, is his original artwork after further investigation. It is licensed under the repository's MIT License. Any third-party artwork retains its original terms.

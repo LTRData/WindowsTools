@@ -357,7 +357,6 @@ Partial Class GraphView
         Me.PrintPreviewDialog.ClientSize = New System.Drawing.Size(400, 300)
         Me.PrintPreviewDialog.Document = Me.PrintDocument
         Me.PrintPreviewDialog.Enabled = True
-        Me.PrintPreviewDialog.Icon = CType(resources.GetObject("PrintPreviewDialog.Icon"), System.Drawing.Icon)
         Me.PrintPreviewDialog.Name = "PrintPreviewDialog"
         Me.PrintPreviewDialog.ShowIcon = False
         Me.PrintPreviewDialog.Visible = False

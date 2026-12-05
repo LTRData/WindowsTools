@@ -4,6 +4,7 @@
   
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
+    <ApplicationIcon>GraphViewer.ico</ApplicationIcon>
     <OutputPath>..\$(Configuration)</OutputPath>
     <TargetFrameworks>net8.0-windows;net9.0-windows;net10.0-windows;net35;net40</TargetFrameworks>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
@@ -15,7 +16,7 @@
     <Description>Graph drawing and printing application.</Description>
     <Company>Olof Lagerkvist</Company>
     <Product>GraphViewer</Product>
-    <Copyright>Copyright © Olof Lagerkvist 2007-2023</Copyright>
+    <Copyright>Copyright © Olof Lagerkvist 2007-2026</Copyright>
     <Trademark></Trademark>
     <Version>1.0.0.0</Version>
     <FileVersion>1.0.0.0</FileVersion>

@@ -115,3 +115,9 @@ The [GraphViewer package review workflow](.github/workflows/graphviewer-review.y
 also builds Library packages from a pinned source revision into a local feed
 before building and reviewing GraphViewer. Its scope is GraphViewer; it does not
 validate the other applications.
+
+## License
+
+Original source code and documentation by LTR Data are licensed under the [MIT License](LICENSE). Existing copyright notices remain applicable. Third-party code, assets, binaries and dependencies are not relicensed by this grant and retain their own terms.
+
+The provenance of the existing icon files and embedded graphical resources has not been independently verified. Any third-party artwork retains its original terms; this change does not assert ownership of, or relicense, such material.

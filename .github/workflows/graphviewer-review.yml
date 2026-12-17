@@ -101,10 +101,24 @@ jobs:
           }
       - name: Run native drawing and form scenarios
         run: |
-          dotnet restore consumer/GraphViewer.Review/GraphViewer.Review.csproj --configfile NuGet.Config
+          $project = 'consumer/GraphViewer.Review/GraphViewer.Review.csproj'
+          dotnet restore $project --configfile NuGet.Config
           if ($LASTEXITCODE) { throw 'Review restore failed' }
-          dotnet run --project consumer/GraphViewer.Review/GraphViewer.Review.csproj -c Release --no-restore
-          if ($LASTEXITCODE) { throw 'Review failed' }
+
+          $frameworks = dotnet msbuild $project -nologo -p:Configuration=Release -getProperty:TargetFrameworks
+          if ($LASTEXITCODE) { throw 'Review target framework evaluation failed' }
+          $reviewFrameworks = @($frameworks -split ';' |
+            ForEach-Object { $_.Trim() } |
+            Where-Object { $_ -match '^net\d+\.\d+-windows(?:\d+(?:\.\d+)*)?$' })
+          if (-not $reviewFrameworks) { throw 'No review target frameworks found' }
+
+          $outputRoot = $env:GRAPHVIEWER_REVIEW_OUTPUT
+          foreach ($framework in $reviewFrameworks) {
+            $env:GRAPHVIEWER_REVIEW_OUTPUT = Join-Path $outputRoot $framework
+            Write-Host "Running review for $framework"
+            dotnet run --project $project -c Release -f $framework --no-restore
+            if ($LASTEXITCODE) { throw "Review failed: $framework" }
+          }
       - uses: actions/upload-artifact@v4
         with:
           name: graphviewer-review-images

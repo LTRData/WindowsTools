@@ -7,7 +7,7 @@
     <OutputType>WinExe</OutputType>
     <UseWindowsForms>true</UseWindowsForms>
 
-	<TargetFrameworks>net20;net40;net8.0-windows;net9.0-windows;net10.0-windows</TargetFrameworks>
+	<TargetFrameworks>net20;net40;net11.0-windows;net10.0-windows</TargetFrameworks>
 
   </PropertyGroup>
 

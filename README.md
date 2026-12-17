@@ -8,12 +8,12 @@ to launch, and displaying web pages. Each application is a separate project.
 
 | Project | Purpose | Declared target frameworks |
 | --- | --- | --- |
-| [GraphViewer](GraphViewer) | Plot functions of `x`, overlay curves, show numerical derivatives/integrals, print, and export images. Windows Forms. | .NET 8/9/10 for Windows; .NET Framework 3.5 and 4.0 |
-| [Dataviewer](Dataviewer) | Connect through ODBC, execute SQL, and edit query results in a grid. Windows Forms. | .NET 8/9/10 for Windows; .NET Framework 2.0 and 4.0 |
+| [GraphViewer](GraphViewer) | Plot functions of `x`, overlay curves, show numerical derivatives/integrals, print, and export images. Windows Forms. | .NET 10/11 for Windows; .NET Framework 3.5 and 4.0 |
+| [Dataviewer](Dataviewer) | Connect through ODBC, execute SQL, and edit query results in a grid. Windows Forms. | .NET 10/11 for Windows; .NET Framework 2.0 and 4.0 |
 | [ColorList](ColorList) | Display named WPF system-color brushes with color swatches. | .NET 10 for Windows; .NET Framework 4.0 |
-| [FileOpen](FileOpen) | Show a file picker with multiple selection and launch the selected paths. Windows Forms. | .NET 8/9/10 for Windows; .NET Framework 2.0 and 4.0 |
-| [QuickBrowser](QuickBrowser) | Display pages in the Windows Forms `WebBrowser` control, with screen selection and a kiosk-style display mode. | .NET 8/9/10 for Windows; .NET Framework 2.0 and 4.0 |
-| [GraphViewer.Review](GraphViewer.Review) | Developer checks for GraphViewer drawing, image encoders, print geometry, and form behavior. | .NET 10 for Windows |
+| [FileOpen](FileOpen) | Show a file picker with multiple selection and launch the selected paths. Windows Forms. | .NET 10/11 for Windows; .NET Framework 2.0 and 4.0 |
+| [QuickBrowser](QuickBrowser) | Display pages in the Windows Forms `WebBrowser` control, with screen selection and a kiosk-style display mode. | .NET 10/11 for Windows; .NET Framework 2.0 and 4.0 |
+| [GraphViewer.Review](GraphViewer.Review) | Developer checks for GraphViewer drawing, image encoders, print geometry, and form behavior. | .NET 10/11 for Windows |
 
 These applications require Windows. The framework targets describe the builds
 declared in the project files; they do not establish compatibility with every
@@ -23,7 +23,7 @@ Development guidance: [AGENTS.md](AGENTS.md), [BUILD.md](BUILD.md), [CONTRIBUTIN
 
 ## Build and run
 
-Use a .NET 10 SDK on Windows for the current .NET 10 targets. From a terminal:
+Use a .NET 11 SDK on Windows to build the full set of modern targets. From a terminal:
 
 ```powershell
 git clone https://github.com/LTRData/WindowsTools.git
@@ -51,7 +51,7 @@ A framework-dependent application needs the corresponding Windows Desktop
 Runtime to run.
 
 NuGet restore supplies the declared dependencies. GraphViewer references
-`LTRData.MathExpression` 1.1.0 and `LTRData.FunctionPlotting` 1.2.0; Dataviewer's
+`LTRData.MathExpression` 1.1.1 and `LTRData.FunctionPlotting` 1.2.1; Dataviewer's
 modern targets use a floating `System.Data.Odbc` package version.
 
 ## Using the applications
@@ -106,6 +106,7 @@ Run the review executable on Windows:
 
 ```powershell
 dotnet run --project GraphViewer.Review/GraphViewer.Review.csproj -c Release -f net10.0-windows
+dotnet run --project GraphViewer.Review/GraphViewer.Review.csproj -c Release -f net11.0-windows
 ```
 
 It checks native drawing, all five image encoders, print margins, expression
@@ -115,7 +116,9 @@ geometry without sending a job to a physical printer. Set
 
 The [GraphViewer package review workflow](.github/workflows/graphviewer-review.yml)
 also builds Library packages from a pinned source revision into a local feed
-before building and reviewing GraphViewer. Its scope is GraphViewer; it does not
+before building GraphViewer for all declared targets and running the review on
+.NET 10 and .NET 11, with sample images in separate framework directories.
+Its scope is GraphViewer; it does not
 validate the other applications.
 
 ## License

@@ -35,6 +35,7 @@ jobs:
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: |
+            11.0.x
             10.0.x
             9.0.x
       - uses: microsoft/setup-msbuild@v3
@@ -70,14 +71,23 @@ jobs:
           if ($LASTEXITCODE) { throw 'Consumer restore failed' }
       - name: Build modern Windows targets
         run: |
-          foreach ($framework in @('net8.0-windows', 'net9.0-windows', 'net10.0-windows')) {
-            dotnet build consumer/GraphViewer/GraphViewer.vbproj -c Release -f $framework --no-restore
+          $project = 'consumer/GraphViewer/GraphViewer.vbproj'
+          $frameworks = dotnet msbuild $project -nologo -p:Configuration=Release -getProperty:TargetFrameworks
+          if ($LASTEXITCODE) { throw 'Target framework evaluation failed' }
+          $modernFrameworks = @($frameworks -split ';' |
+            ForEach-Object { $_.Trim() } |
+            Where-Object { $_ -match '^net\d+\.\d+-windows(?:\d+(?:\.\d+)*)?$' })
+          if (-not $modernFrameworks) { throw 'No modern Windows target frameworks found' }
+
+          foreach ($framework in $modernFrameworks) {
+            Write-Host "Building $framework"
+            dotnet build $project -c Release -f $framework --no-restore
             if ($LASTEXITCODE) { throw "Build failed: $framework" }
           }
       - name: Build legacy targets using Windows resource tools
         run: |
-          # Windows 2025 has VS 2022 MSBuild. Select its supported SDK for these
-          # two legacy targets; modern targets and the review still use .NET 10.
+          # Preserve the SDK 9 workaround for full MSBuild resource compilation
+          # on the legacy targets. Modern targets use SDK 11.
           '{"sdk":{"version":"9.0.100","rollForward":"latestFeature"}}' | Set-Content consumer/global.json
           Push-Location consumer
           try {

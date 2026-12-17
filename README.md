@@ -8,11 +8,11 @@ to launch, and displaying web pages. Each application is a separate project.
 
 | Project | Purpose | Declared target frameworks |
 | --- | --- | --- |
-| [GraphViewer](GraphViewer) | Plot functions of `x`, overlay curves, show numerical derivatives/integrals, print, and export images. Windows Forms. | .NET 8/9/10 for Windows; .NET Framework 3.5 and 4.0 |
-| [Dataviewer](Dataviewer) | Connect through ODBC, execute SQL, and edit query results in a grid. Windows Forms. | .NET 8/9/10 for Windows; .NET Framework 2.0 and 4.0 |
+| [GraphViewer](GraphViewer) | Plot functions of `x`, overlay curves, show numerical derivatives/integrals, print, and export images. Windows Forms. | .NET 10/11 for Windows; .NET Framework 3.5 and 4.0 |
+| [Dataviewer](Dataviewer) | Connect through ODBC, execute SQL, and edit query results in a grid. Windows Forms. | .NET 10/11 for Windows; .NET Framework 2.0 and 4.0 |
 | [ColorList](ColorList) | Display named WPF system-color brushes with color swatches. | .NET 10 for Windows; .NET Framework 4.0 |
-| [FileOpen](FileOpen) | Show a file picker with multiple selection and launch the selected paths. Windows Forms. | .NET 8/9/10 for Windows; .NET Framework 2.0 and 4.0 |
-| [QuickBrowser](QuickBrowser) | Display pages in the Windows Forms `WebBrowser` control, with screen selection and a kiosk-style display mode. | .NET 8/9/10 for Windows; .NET Framework 2.0 and 4.0 |
+| [FileOpen](FileOpen) | Show a file picker with multiple selection and launch the selected paths. Windows Forms. | .NET 10/11 for Windows; .NET Framework 2.0 and 4.0 |
+| [QuickBrowser](QuickBrowser) | Display pages in the Windows Forms `WebBrowser` control, with screen selection and a kiosk-style display mode. | .NET 10/11 for Windows; .NET Framework 2.0 and 4.0 |
 | [GraphViewer.Review](GraphViewer.Review) | Developer checks for GraphViewer drawing, image encoders, print geometry, and form behavior. | .NET 10 for Windows |
 
 These applications require Windows. The framework targets describe the builds
@@ -34,6 +34,11 @@ dotnet build ColorList/ColorList.csproj -c Release -f net10.0-windows
 
 [WindowsTools.slnx](WindowsTools.slnx) includes all six projects. Open it with an
 IDE/MSBuild version that supports `.slnx`, or build individual projects as above.
+
+GraphViewer, Dataviewer, FileOpen and QuickBrowser declare `net11.0-windows`
+alongside `net10.0-windows`. Use an SDK that recognizes all targets being
+restored; selecting `-f net10.0-windows` for a build does not limit its implicit
+restore to that framework.
 
 [Directory.Build.props](Directory.Build.props) places most outputs under
 `bin/Release/<framework>/` or `bin/Debug/<framework>/`. GraphViewer overrides
@@ -117,6 +122,10 @@ The [GraphViewer package review workflow](.github/workflows/graphviewer-review.y
 also builds Library packages from a pinned source revision into a local feed
 before building and reviewing GraphViewer. Its scope is GraphViewer; it does not
 validate the other applications.
+
+The workflow currently installs .NET 9/10 SDKs and still lists
+`net8.0-windows`/`net9.0-windows`/`net10.0-windows` for GraphViewer, so its SDK
+selection and build matrix are not aligned with the project's declared targets.
 
 ## License
 

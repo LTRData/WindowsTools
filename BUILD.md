@@ -1,6 +1,6 @@
 # Building and verifying WindowsTools
 
-Use a .NET 10 SDK on Windows, Windows desktop build components, and a Visual Studio/MSBuild version supporting WindowsTools.slnx. ColorList uses WPF and declares net40/net10.0-windows; GraphViewer uses WinForms and net35/net40 plus net8.0-windows/net9.0-windows/net10.0-windows. Dataviewer, FileOpen and QuickBrowser use WinForms and retain net20/net40 plus modern Windows targets. GraphViewer.Review targets net10.0-windows. Install the relevant reference assemblies and Windows Desktop Runtime. Windows targeting during build does not provide a Unix runtime.
+Use a .NET SDK on Windows that recognizes all project targets being restored, Windows desktop build components, and a Visual Studio/MSBuild version supporting WindowsTools.slnx. ColorList uses WPF and declares net40/net10.0-windows; GraphViewer uses WinForms and net35/net40 plus net10.0-windows/net11.0-windows. Dataviewer, FileOpen and QuickBrowser use WinForms and retain net20/net40 plus net10.0-windows/net11.0-windows. GraphViewer.Review targets net10.0-windows and references GraphViewer. Selecting a framework for a build does not limit its implicit restore to that framework; the multi-target projects declaring net11.0-windows require an SDK that recognizes it. Install the relevant reference assemblies and Windows Desktop Runtime. Windows targeting during build does not provide a Unix runtime.
 
 ```powershell
 dotnet build ColorList/ColorList.csproj -c Release -f net10.0-windows

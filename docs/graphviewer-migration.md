@@ -1,8 +1,8 @@
 # GraphViewer modern expression and plotting API review
 
-GraphViewer now consumes `LTRData.MathExpression` 1.1.0 and
-`LTRData.FunctionPlotting` 1.2.0 through NuGet. The existing net35/net40
-and net8.0-windows/net9.0-windows/net10.0-windows targets remain.
+GraphViewer consumes `LTRData.MathExpression` 1.1.1 and
+`LTRData.FunctionPlotting` 1.2.1 through NuGet. The current targets are
+net35/net40 and net10.0-windows/net11.0-windows.
 
 The old `ScriptControl`/`Surface` implementation and the `LTRLib.Windows` package
 reference are replaced by bound unary functions and portable plot geometry. A
@@ -35,7 +35,7 @@ there is no improper integration or complete asymptote detection.
 
 ## Build through the local feed
 
-Set `LocalNuGetPath` to the shared package output directory and include it in this
+Use a .NET 11 SDK. Set `LocalNuGetPath` to the shared package output directory and include it in this
 repository's local NuGet.Config. Build these Library projects in Release first:
 
 ```powershell
@@ -49,7 +49,9 @@ Then, from WindowsTools:
 ```powershell
 dotnet restore GraphViewer/GraphViewer.vbproj --force-evaluate
 dotnet build GraphViewer/GraphViewer.vbproj -c Release -f net10.0-windows --no-restore
-dotnet run --project GraphViewer.Review/GraphViewer.Review.csproj -c Release
+dotnet build GraphViewer/GraphViewer.vbproj -c Release -f net11.0-windows --no-restore
+dotnet run --project GraphViewer.Review/GraphViewer.Review.csproj -c Release -f net10.0-windows
+dotnet run --project GraphViewer.Review/GraphViewer.Review.csproj -c Release -f net11.0-windows
 ```
 
 The .NET Framework targets contain bitmap/icon resources that need the full
@@ -62,11 +64,13 @@ msbuild GraphViewer/GraphViewer.vbproj /p:Configuration=Release /p:TargetFramewo
 ```
 
 The focused `GraphViewer package review` workflow builds the producer packages,
-compiles all application targets and runs the review executable on Windows. The
+compiles all GraphViewer targets and runs the review executable on Windows under
+.NET 10 and .NET 11. The
 review checks actual GDI+ rendering, all five encoders, margin placement and
 graphics-state restoration, plus form overlays, toggles and resize. Its optional
 `GRAPHVIEWER_REVIEW_OUTPUT` directory receives a print-style PNG, also uploaded as
-a CI artifact. Library's
+a CI artifact with separate directories for each framework. The workflow retains
+its SDK 9 selection for full MSBuild legacy resource builds. Library's
 [local package workflow](https://github.com/LTRData/Library/blob/experimental/math-expression-redesign/docs/local-package-workflow.md)
 explains source mapping and fresh caches to ensure the locally built packages are
 used. There are no project references across repositories.
